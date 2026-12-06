@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Plane, MessageCircle } from 'lucide-react';
+import { Search, MessageCircle } from 'lucide-react';
 import { AIRLINES } from '../data/airlines';
 
 type FilterType = 'all' | 'eu_uk' | 'americas';
@@ -10,6 +10,7 @@ const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '573000000000';
 export function AirlinesPage() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterType>('all');
+  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -117,19 +118,29 @@ export function AirlinesPage() {
                   className="bg-white rounded-[20px] border border-[#d9d2ff] p-5 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#4823ff] text-white font-bold text-xs">
-                          {airline.code}
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div>
+                        <h2 className="font-display text-[1.15rem] text-[#18161a] leading-tight">
+                          {airline.name}
+                        </h2>
+                        <span className="text-[12px] text-[#5c5e66]">
+                          {airline.country} · IATA {airline.code}
                         </span>
-                        <div>
-                          <h2 className="font-display text-[1.15rem] text-[#18161a] leading-none">
-                            {airline.name}
-                          </h2>
-                          <span className="text-[12px] text-[#5c5e66]">{airline.country}</span>
-                        </div>
                       </div>
-                      <Plane className="w-4 h-4 text-[#4823ff]" aria-hidden="true" />
+                      <div className="h-11 min-w-[96px] max-w-[132px] px-2.5 py-1.5 rounded-[12px] bg-[#fafaf8] border border-[#ede9ff] inline-flex items-center justify-center shrink-0">
+                        {!failedLogos[airline.code] ? (
+                          <img
+                            src={`/airlines/${airline.code}.png`}
+                            alt={`Logo de ${airline.name}`}
+                            onError={() =>
+                              setFailedLogos((prev) => ({ ...prev, [airline.code]: true }))
+                            }
+                            className="max-h-7 max-w-[110px] w-auto object-contain"
+                          />
+                        ) : (
+                          <span className="text-xs font-bold text-[#4823ff]">{airline.code}</span>
+                        )}
+                      </div>
                     </div>
 
                     <div className="inline-block px-3 py-1 rounded-full bg-[#ede9ff] text-[#4823ff] text-[12px] font-semibold mb-3">
