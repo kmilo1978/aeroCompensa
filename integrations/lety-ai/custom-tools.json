@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "provider": "lety-ai-http",
+  "base_url": "https://znaqwpiqoalxpfxcqkcb.supabase.co/functions/v1",
+  "auth": {
+    "type": "bearer",
+    "token_env": "SUPABASE_ANON_KEY",
+    "extra_headers": {
+      "apikey": "${SUPABASE_ANON_KEY}"
+    }
+  },
+  "tools": [
+    {
+      "name": "validar_caso",
+      "description": "Evalúa la elegibilidad legal de un vuelo o equipaje bajo EU261/UK261, RAC 3.10/DOT o Convenio de Montreal y guarda el reclamo en Supabase.",
+      "method": "POST",
+      "endpoint": "/validar-caso",
+      "parameters": {
+        "type": "object",
+        "required": ["whatsapp", "tipo_incidencia"],
+        "properties": {
+          "whatsapp": {
+            "type": "string",
+            "description": "Número de WhatsApp del pasajero en formato E.164 (ej. +573001234567)."
+          },
+          "nombre_completo": {
+            "type": "string",
+            "description": "Nombre completo del pasajero titular."
+          },
+          "tipo_incidencia": {
+            "type": "string",
+            "enum": [
+              "retraso",
+              "cancelacion",
+              "embarque_denegado",
+              "conexion_perdida",
+              "maleta_danada",
+              "maleta_retrasada",
+              "maleta_perdida",
+              "equipaje"
+            ],
+            "description": "Tipo exacto de incidente aéreo o de equipaje."
+          },
+          "pnr": {
+            "type": "string",
+            "description": "Código de reserva (PNR) de 6 caracteres."
+          },
+          "aerolinea_iata": {
+            "type": "string",
+            "description": "Código IATA de 2 letras de la aerolínea (ej. IB, AV, AF, KL, LH, BA, LA, CM, AA)."
+          },
+          "numero_vuelo": {
+            "type": "string",
+            "description": "Número de vuelo principal (ej. IB6585)."
+          },
+          "origen_iata": {
+            "type": "string",
+            "description": "Código IATA de 3 letras del aeropuerto de origen (ej. MAD, BOG, MDE)."
+          },
+          "destino_iata": {
+            "type": "string",
+            "description": "Código IATA de 3 letras del aeropuerto de destino final (ej. BOG, MAD, MIA)."
+          },
+          "fecha_incidente": {
+            "type": "string",
+            "description": "Fecha del vuelo afectado en formato YYYY-MM-DD."
+          },
+          "retraso_minutos": {
+            "type": "integer",
+            "description": "Minutos totales de retraso al llegar al destino final (ej. 4 horas = 240)."
+          },
+          "cancelado": {
+            "type": "boolean",
+            "description": "True si el vuelo fue cancelado."
+          },
+          "dias_aviso_cancelacion": {
+            "type": "integer",
+            "description": "Días de antelación con los que la aerolínea avisó la cancelación."
+          },
+          "acepto_bonos_voluntarios": {
+            "type": "boolean",
+            "description": "True si el pasajero aceptó bonos o reacomodación voluntaria en sobreventa."
+          },
+          "mismo_pnr": {
+            "type": "boolean",
+            "description": "True si todos los tramos de conexión pertenecen a una misma reserva PNR."
+          },
+          "pasajeros_count": {
+            "type": "integer",
+            "description": "Cantidad de pasajeros en la misma reserva (por defecto 1)."
+          },
+          "valor_tiquete_cop": {
+            "type": "number",
+            "description": "Valor aproximado del trayecto en pesos colombianos (COP) si aplica RAC 3."
+          },
+          "numero_pir": {
+            "type": "string",
+            "description": "Número del Parte de Irregularidad de Equipaje (PIR) si es reclamo de maleta."
+          },
+          "tiene_facturas": {
+            "type": "boolean",
+            "description": "True si el pasajero tiene facturas de gastos o daños de equipaje."
+          },
+          "dias_desde_entrega_equipaje": {
+            "type": "integer",
+            "description": "Días transcurridos desde la entrega del equipaje (plazo Montreal: 7 daño / 21 retraso)."
+          },
+          "urls_archivos": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "URLs de soportes enviados por WhatsApp si están disponibles."
+          }
+        }
+      }
+    },
+    {
+      "name": "generar_link_kyc_y_pago",
+      "description": "Genera el enlace de pago fijo (Wompi/Bold) cuando aplica pago_fijo, o el enlace de firma biométrica KYC (Truora/ZapSign) cuando aplica comisión.",
+      "method": "POST",
+      "endpoint": "/generar-link-kyc-y-pago",
+      "parameters": {
+        "type": "object",
+        "required": ["reclamo_id"],
+        "properties": {
+          "reclamo_id": {
+            "type": "string",
+            "description": "UUID del reclamo devuelto previamente por validar_caso."
+          }
+        }
+      }
+    },
+    {
+      "name": "consultar_estado_reclamo",
+      "description": "Consulta el estado actual de un reclamo en Supabase por número de WhatsApp o código de reserva PNR.",
+      "method": "POST",
+      "endpoint": "/consultar-estado-reclamo",
+      "parameters": {
+        "type": "object",
+        "required": ["whatsapp_o_pnr"],
+        "properties": {
+          "whatsapp_o_pnr": {
+            "type": "string",
+            "description": "Número de WhatsApp en formato E.164 (ej. +573001234567) o código PNR de 6 caracteres."
+          }
+        }
+      }
+    },
+    {
+      "name": "subir_documento_adicional",
+      "description": "Adjunta un documento adicional (factura, respuesta de aerolínea, PIR, cédula) o guarda los datos bancarios del pasajero para el pago.",
+      "method": "POST",
+      "endpoint": "/subir-documento-adicional",
+      "parameters": {
+        "type": "object",
+        "required": ["reclamo_id"],
+        "properties": {
+          "reclamo_id": {
+            "type": "string",
+            "description": "UUID del reclamo existente."
+          },
+          "tipo_doc": {
+            "type": "string",
+            "enum": [
+              "factura_gastos",
+              "respuesta_aerolinea",
+              "certificado_bancario",
+              "documento_identidad",
+              "pir_equipaje",
+              "otro"
+            ],
+            "description": "Clasificación del documento adicional."
+          },
+          "url_archivo": {
+            "type": "string",
+            "description": "URL del archivo adjunto enviado por el pasajero."
+          },
+          "banco_nombre": {
+            "type": "string",
+            "description": "Nombre del banco en Colombia (ej. Bancolombia, Nequi, Davivienda)."
+          },
+          "banco_tipo_cuenta": {
+            "type": "string",
+            "enum": ["AHORROS", "CORRIENTE", "NEQUI", "IBAN", "ACH"],
+            "description": "Tipo de cuenta bancaria."
+          },
+          "banco_numero_cuenta": {
+            "type": "string",
+            "description": "Número de cuenta o celular Nequi para transferir la indemnización."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "crm": "GoHighLevel",
+  "project": "AeroCompensa Colombia",
+  "pipeline": {
+    "name": "AeroCompensa - Reclamaciones Aéreas",
+    "currency": "COP",
+    "stages": [
+      {
+        "order": 1,
+        "id": "stage_lead_nuevo",
+        "name": "Lead Nuevo",
+        "description": "Pasajero inició conversación por WhatsApp o calculadora web; pendiente de validación o documentos."
+      },
+      {
+        "order": 2,
+        "id": "stage_elegible_esperando_firma_pago",
+        "name": "Elegible - Esperando Firma/Pago",
+        "description": "Motor legal determinó elegibilidad; se envió enlace de pago fijo (Wompi/Bold) o firma KYC (Truora/ZapSign)."
+      },
+      {
+        "order": 3,
+        "id": "stage_descartado",
+        "name": "Descartado",
+        "description": "Caso no elegible (fuerza mayor climática, retraso menor al umbral, plazo vencido o reservas separadas) o abandono tras 72h."
+      },
+      {
+        "order": 4,
+        "id": "stage_radicado_aerolinea",
+        "name": "Radicado Aerolínea",
+        "description": "KYC verificado, plantilla legal HTML/PDF generada y enviada formalmente a la aerolínea. Reloj legal activo."
+      },
+      {
+        "order": 5,
+        "id": "stage_escalado_sic_ue",
+        "name": "Escalado (SIC / Despacho UE)",
+        "description": "Vencido el plazo de respuesta sin pago; escalado a Demanda SIC (Colombia) o AESA/CAA/Despacho aliado en Europa."
+      },
+      {
+        "order": 6,
+        "id": "stage_pagado_en_cop",
+        "name": "Pagado en COP",
+        "description": "Compensación recibida y transferida al pasajero en COP (Bancolombia/Nequi/ACH) tras liquidar comisión si aplica."
+      }
+    ]
+  },
+  "custom_fields": [
+    { "key": "reclamo_id", "type": "TEXT", "scope": "opportunity" },
+    { "key": "pnr", "type": "TEXT", "scope": "opportunity" },
+    { "key": "aerolinea_iata", "type": "TEXT", "scope": "opportunity" },
+    { "key": "tipo_incidencia", "type": "SINGLE_OPTIONS", "options": ["retraso", "cancelacion", "embarque_denegado", "conexion_perdida", "equipaje"], "scope": "opportunity" },
+    { "key": "ley_aplicable", "type": "TEXT", "scope": "opportunity" },
+    { "key": "monto_reclamado", "type": "MONETARY", "scope": "opportunity" },
+    { "key": "moneda", "type": "TEXT", "scope": "opportunity" },
+    { "key": "modelo_cobro", "type": "SINGLE_OPTIONS", "options": ["comision", "pago_fijo"], "scope": "opportunity" },
+    { "key": "kyc_verificado", "type": "CHECKBOX", "scope": "opportunity" },
+    { "key": "fecha_radicacion", "type": "DATE", "scope": "opportunity" },
+    { "key": "fecha_limite_respuesta", "type": "DATE", "scope": "opportunity" },
+    { "key": "numero_pir", "type": "TEXT", "scope": "opportunity" },
+    { "key": "fecha_entrega_equipaje", "type": "DATE", "scope": "opportunity" },
+    { "key": "upsell_sic_aceptado", "type": "CHECKBOX", "scope": "opportunity" }
+  ],
+  "automations": [
+    {
+      "id": "wf_recovery_kyc_pago",
+      "name": "Recuperación WhatsApp KYC / Pago Pendiente (2h, 24h, 72h)",
+      "trigger": {
+        "type": "pipeline_stage_changed",
+        "to_stage": "Elegible - Esperando Firma/Pago"
+      },
+      "exit_condition": "stage_changed_to('Radicado Aerolínea') OR kyc_verificado == true",
+      "steps": [
+        {
+          "delay": "2 hours",
+          "action": "send_whatsapp",
+          "template_name": "recordatorio_kyc_2h",
+          "message": "Hola {{contact.first_name}}, tu caso con reserva {{opportunity.pnr}} ya fue aprobado como elegible por {{opportunity.monto_reclamado}} {{opportunity.moneda}}. Solo falta completar tu firma/enlace seguro para radicar hoy mismo ante {{opportunity.aerolinea_iata}}: {{opportunity.kyc_url}}"
+        },
+        {
+          "delay": "22 hours",
+          "cumulative_elapsed": "24 hours",
+          "action": "send_whatsapp",
+          "template_name": "recordatorio_kyc_24h",
+          "message": "Hola {{contact.first_name}}, recordatorio rápido: tu expediente {{opportunity.pnr}} sigue listo para radicación formal. Recuerda que los plazos legales siguen corriendo. Completa el paso aquí: {{opportunity.kyc_url}}"
+        },
+        {
+          "delay": "48 hours",
+          "cumulative_elapsed": "72 hours",
+          "action": "send_whatsapp",
+          "template_name": "recordatorio_kyc_72h",
+          "message": "Último aviso sobre tu vuelo {{opportunity.pnr}}: cerraremos la carpeta temporal en unas horas si no completas la firma. Si aún deseas reclamar {{opportunity.monto_reclamado}} {{opportunity.moneda}}, ingresa aquí: {{opportunity.kyc_url}}"
+        }
+      ]
+    },
+    {
+      "id": "wf_reloj_montreal_48h",
+      "name": "Reloj Legal Montreal 7/21 Días con Alerta 48h Antes",
+      "trigger": {
+        "type": "custom_field_updated",
+        "field": "fecha_entrega_equipaje",
+        "filter": "tipo_incidencia == 'equipaje'"
+      },
+      "rules": [
+        {
+          "subcase": "averia_o_dano_7_dias",
+          "deadline_days": 7,
+          "calendar_type": "calendar_days",
+          "alert_before": "48 hours",
+          "action": "send_whatsapp",
+          "message": "ALERTA URGENTE DE EQUIPAJE (PNR {{opportunity.pnr}}): Faltan menos de 48 horas para vencer el plazo de 7 días calendario del Convenio de Montreal para protestar avería/daño. Envía tu número PIR y fotos ahora para radicar a tiempo."
+        },
+        {
+          "subcase": "retraso_equipaje_21_dias",
+          "deadline_days": 21,
+          "calendar_type": "calendar_days",
+          "alert_before": "48 hours",
+          "action": "send_whatsapp",
+          "message": "ALERTA DE PLAZO EQUIPAJE (PNR {{opportunity.pnr}}): Faltan 48 horas para cumplir los 21 días calendario del Convenio de Montreal. Adjunta tus recibos/facturas pendientes para radicar la reclamación formal."
+        }
+      ]
+    },
+    {
+      "id": "wf_reloj_rac3_sic_15_habiles",
+      "name": "Reloj Legal Colombia 15 Días Hábiles (RAC 3 / Art. 58.5 Ley 1480)",
+      "trigger": {
+        "type": "pipeline_stage_changed",
+        "to_stage": "Radicado Aerolínea",
+        "filter": "ley_aplicable IN ['RAC_3', 'MONTREAL', 'DOT']"
+      },
+      "clock": {
+        "duration": 15,
+        "unit": "business_days",
+        "holiday_calendar": "CO",
+        "field_to_populate": "fecha_limite_respuesta"
+      },
+      "steps": [
+        {
+          "at": "day_1",
+          "action": "send_whatsapp",
+          "message": "¡Radicación exitosa! Tu Reclamación Directa (PQR) para la reserva {{opportunity.pnr}} fue enviada a {{opportunity.aerolinea_iata}}. La ley otorga 15 días hábiles para respuesta (fecha límite: {{opportunity.fecha_limite_respuesta}})."
+        }
+      ]
+    },
+    {
+      "id": "wf_upsell_sic_dia_16_habil",
+      "name": "Trigger Día 16 Hábil - Demanda SIC y Upsell Abogado 30% Contingencia",
+      "trigger": {
+        "type": "scheduled_date_reached",
+        "reference_field": "fecha_radicacion",
+        "offset": "+16 business_days",
+        "holiday_calendar": "CO",
+        "filter": "stage == 'Radicado Aerolínea' AND ley_aplicable IN ['RAC_3', 'MONTREAL']"
+      },
+      "steps": [
+        {
+          "action": "move_stage",
+          "to_stage": "Escalado (SIC / Despacho UE)"
+        },
+        {
+          "action": "webhook_post",
+          "url": "{{SUPABASE_FUNCTIONS_URL}}/generar-borrador-sic",
+          "payload": {
+            "reclamo_id": "{{opportunity.reclamo_id}}"
+          }
+        },
+        {
+          "action": "send_whatsapp",
+          "template_name": "escalado_sic_dia_16",
+          "message": "Hola {{contact.first_name}}, se cumplieron los 15 días hábiles y {{opportunity.aerolinea_iata}} no resolvió tu PQR ({{opportunity.pnr}}). Ya quedó habilitada la Demanda ante la SIC (mínima cuantía, no requiere abogado). Puedes radicarla gratis con nuestro borrador PDF o delegar el proceso completo a nuestro abogado aliado bajo comisión del 30% solo si ganamos. Responde 'BORRADOR' o 'ABOGADO' para continuar."
+        }
+      ]
+    },
+    {
+      "id": "wf_reloj_eu261_30_dias",
+      "name": "Reloj Legal Europa 30 Días Calendario (EU261 / UK261)",
+      "trigger": {
+        "type": "pipeline_stage_changed",
+        "to_stage": "Radicado Aerolínea",
+        "filter": "ley_aplicable IN ['EU261', 'UK261']"
+      },
+      "clock": {
+        "duration": 30,
+        "unit": "calendar_days",
+        "field_to_populate": "fecha_limite_respuesta"
+      },
+      "steps": [
+        {
+          "at": "day_1",
+          "action": "send_whatsapp",
+          "message": "Tu reclamación formal bajo {{opportunity.ley_aplicable}} por {{opportunity.monto_reclamado}} {{opportunity.moneda}} (PNR {{opportunity.pnr}}) ya fue radicada ante {{opportunity.aerolinea_iata}}. El plazo estándar de respuesta es de hasta 30 días."
+        },
+        {
+          "at": "day_31",
+          "condition": "stage == 'Radicado Aerolínea'",
+          "action": "move_stage",
+          "to_stage": "Escalado (SIC / Despacho UE)"
+        },
+        {
+          "at": "day_31",
+          "condition": "stage == 'Radicado Aerolínea'",
+          "action": "send_whatsapp",
+          "message": "Cumplidos 30 días sin pago de {{opportunity.aerolinea_iata}} para tu vuelo {{opportunity.pnr}}, escalamos automáticamente tu expediente a AESA / CAA / despacho aliado en Europa sin costo adicional para ti."
+        }
+      ]
+    }
+  ]
+}

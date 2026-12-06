@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reclamación de Equipaje - Convenio de Montreal 1999 - PIR {{numero_pir}}</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 22mm 20mm;
+    }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #1e293b;
+      font-size: 11pt;
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      border-bottom: 2px solid #0f2438;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .brand {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #0f2438;
+    }
+    .brand span {
+      color: #d97706;
+    }
+    .meta {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 9pt;
+      color: #475569;
+      text-align: right;
+    }
+    h1 {
+      font-size: 13pt;
+      color: #0f2438;
+      text-transform: uppercase;
+      margin: 16px 0 12px;
+    }
+    h2 {
+      font-size: 11.5pt;
+      color: #0f2438;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin: 16px 0 8px;
+    }
+    .box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f2438;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+    }
+    th {
+      background-color: #0f2438;
+      color: #ffffff;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    .signature-block {
+      margin-top: 26px;
+      border-top: 1px dashed #94a3b8;
+      padding-top: 12px;
+      font-size: 10pt;
+    }
+    .footer-note {
+      margin-top: 22px;
+      font-size: 8.5pt;
+      color: #64748b;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">Aero<span>Compensa</span> Colombia</div>
+      <div style="font-size: 9pt; color: #475569;">Reclamación Internacional de Equipaje</div>
+    </div>
+    <div class="meta">
+      <div><strong>Expediente:</strong> {{reclamo_id}}</div>
+      <div><strong>Número PIR:</strong> {{numero_pir}}</div>
+      <div><strong>Reserva (PNR):</strong> {{pnr}}</div>
+    </div>
+  </div>
+
+  <p>
+    <strong>Señores:</strong> {{aerolinea_nombre}} ({{aerolinea_iata}}) - Departamento de Equipajes y Reclamaciones<br />
+    <strong>Fecha de emisión:</strong> {{fecha_emision}}<br />
+    <strong>Asunto:</strong> Protesta formal y reclamación de indemnización por {{tipo_incidencia_equipaje}} (Convenio de Montreal de 1999 y Ley 701 de 2001) - PIR {{numero_pir}}.
+  </p>
+
+  <h1>Reclamación por Incidencia de Equipaje Facturado</h1>
+
+  <p>
+    <strong>{{nombre_cliente_principal}}</strong>, identificado(a) con {{tipo_documento_principal}} n.º
+    <strong>{{documento_cliente_principal}}</strong>, en mi calidad de pasajero del vuelo internacional operado bajo el código de reserva
+    <strong>{{pnr}}</strong>, presento reclamación formal de indemnización por concepto de <strong>{{tipo_incidencia_equipaje}}</strong>,
+    registrada mediante Parte de Irregularidad de Equipaje (<strong>PIR n.º {{numero_pir}}</strong>), con fundamento en el
+    <strong>Convenio de Montreal de 1999</strong> (aprobado en Colombia mediante la <strong>Ley 701 de 2001</strong>) y de manera complementaria
+    en el Estatuto del Consumidor (Ley 1480 de 2011).
+  </p>
+
+  <h2>1. Datos del pasajero e itinerario</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Pasajero</th>
+        <th>Documento</th>
+        <th>Vuelo(s)</th>
+        <th>Ruta</th>
+        <th>Fecha de vuelo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{tabla_pasajeros_html}}
+    </tbody>
+  </table>
+
+  <h2>2. Cumplimiento estricto de los plazos de protesta (Artículo 31)</h2>
+  <div class="box">
+    <p style="margin: 0 0 6px;"><strong>Tipo de incidencia de equipaje:</strong> {{tipo_incidencia_equipaje}}</p>
+    <p style="margin: 0 0 6px;"><strong>Fecha de llegada / entrega del equipaje:</strong> {{fecha_entrega_equipaje}}</p>
+    <p style="margin: 0 0 6px;"><strong>Fecha de apertura de PIR / protesta escrita:</strong> {{fecha_protesta}}</p>
+    <p style="margin: 0;">
+      <strong>Verificación de plazo legal (Art. 31.2 Convenio de Montreal):</strong>
+      Transcurrieron <strong>{{dias_transcurridos}} días calendario</strong>, cumpliendo oportunamente con el término perentorio aplicable
+      (<strong>7 días calendario</strong> para avería o daño desde el recibo; <strong>21 días calendario</strong> para retraso desde la puesta a disposición;
+      pérdida definitiva declarada tras superar los 21 días conforme al Art. 17.3).
+    </p>
+  </div>
+
+  <h2>3. Fundamentos jurídicos (Convenio de Montreal de 1999 y Ley 701 de 2001)</h2>
+  <ul>
+    <li>
+      <strong>Responsabilidad objetiva del transportador (Artículo 17.2 y 17.3):</strong>
+      El transportista es responsable del daño causado en caso de destrucción, pérdida o avería del equipaje facturado por la sola razón de que el hecho que causó
+      el daño se haya producido a bordo de la aeronave o durante cualquier período en que el equipaje facturado se hallase bajo la custodia del transportista.
+      Si el transportista admite la pérdida del equipaje facturado, o si este no ha llegado a la expiración de los veintiún (21) días siguientes a la fecha en que debería haber llegado,
+      el pasajero podrá hacer valer los derechos que surgen del contrato de transporte.
+    </li>
+    <li>
+      <strong>Límite de responsabilidad (Artículo 22.2):</strong>
+      La responsabilidad del transportista en caso de destrucción, pérdida, avería o retraso de equipaje se limita a
+      <strong>1.519 Derechos Especiales de Giro (DEG)</strong> por pasajero (equivalente aproximado a $2.000 USD según tasa FMI vigente), salvo declaración especial de valor.
+    </li>
+    <li>
+      <strong>Protesta oportuna (Artículo 31) y prescripción (Artículo 35):</strong>
+      La presente reclamación y el PIR n.º {{numero_pir}} satisfacen el requisito de protesta escrita dentro de los 7 / 21 días calendario establecidos en el Artículo 31,
+      dejando a salvo la acción judicial dentro del término de dos (2) años del Artículo 35.
+    </li>
+  </ul>
+
+  <h2>4. Relación detallada de gastos y perjuicios acreditados</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Concepto / Comercio</th>
+        <th>Fecha</th>
+        <th>Soporte / Factura</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{detalle_facturas_html}}
+    </tbody>
+  </table>
+
+  <div class="box">
+    <p style="margin: 0 0 6px;">
+      <strong>Valor total reclamado:</strong> <strong>{{monto_total}} {{moneda}}</strong> (dentro del tope máximo legal de 1.519 DEG por pasajero).
+    </p>
+    <p style="margin: 0;">
+      <strong>Datos bancarios para reembolso e indemnización:</strong><br />
+      Titular: {{titular_cuenta}} ({{documento_titular}}) | Banco: {{banco}} ({{tipo_cuenta}}) | Cuenta: {{numero_cuenta}}
+    </p>
+  </div>
+
+  <p>
+    Solicitamos el reconocimiento y pago íntegro de los valores acreditados dentro de los <strong>quince (15) días hábiles</strong> siguientes a la recepción de esta reclamación,
+    constituyendo igualmente reclamación directa conforme al Art. 58 numeral 5 de la Ley 1480 de 2011.
+  </p>
+
+  <div class="signature-block">
+    <p style="margin: 0;">
+      Atentamente,<br /><br />
+      <strong>{{nombre_cliente_principal}}</strong><br />
+      {{tipo_documento_principal}} n.º {{documento_cliente_principal}}<br />
+      <span style="font-size: 9pt; color: #475569;">Validación digital KYC: {{kyc_timestamp}} | IP: {{kyc_ip}} | ID: {{kyc_id}}</span>
+    </p>
+  </div>
+
+  <div class="footer-note">
+    Reclamación amparada en el Convenio de Montreal de 1999 y Ley 701 de 2001 | Expediente {{reclamo_id}} | AeroCompensa Colombia.
+  </div>
+</body>
+</html>

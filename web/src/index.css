@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — Cake Equity Style Reference */
+  --color-electric-violet: #4823ff;
+  --color-voltage-mid: #7e78ff;
+  --color-iris-accent: #6d67fb;
+  --color-lilac-wash: #ede9ff;
+  --color-periwinkle-border: #d9d2ff;
+  --color-chartreuse-receipt: #e7ff6e;
+  --color-powder-blue: #99cefe;
+  --color-bone-canvas: #fafaf8;
+  --color-paper-white: #ffffff;
+  --color-obsidian-ink: #18161a;
+  --color-carbon-border: #333333;
+  --color-graphite: #222222;
+  --color-slate-helper: #5c5e66;
+  --color-lavender-gray: #9e99ab;
+  --color-midnight-surface: #1e1b22;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fafaf8;
+    color: #18161a;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #4823ff;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reclamación Directa PQR - RAC 3 / Ley 1480 de 2011 - {{pnr}}</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 22mm 20mm;
+    }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #1e293b;
+      font-size: 11pt;
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      border-bottom: 2px solid #0f2438;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .brand {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #0f2438;
+    }
+    .brand span {
+      color: #d97706;
+    }
+    .meta {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 9pt;
+      color: #475569;
+      text-align: right;
+    }
+    h1 {
+      font-size: 13pt;
+      color: #0f2438;
+      text-transform: uppercase;
+      margin: 16px 0 12px;
+    }
+    h2 {
+      font-size: 11.5pt;
+      color: #0f2438;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin: 16px 0 8px;
+    }
+    .box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+    }
+    th {
+      background-color: #0f2438;
+      color: #ffffff;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    .signature-block {
+      margin-top: 26px;
+      border-top: 1px dashed #94a3b8;
+      padding-top: 12px;
+      font-size: 10pt;
+    }
+    .footer-note {
+      margin-top: 22px;
+      font-size: 8.5pt;
+      color: #64748b;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">Aero<span>Compensa</span> Colombia</div>
+      <div style="font-size: 9pt; color: #475569;">Derecho de Consumo Aeronáutico - Colombia</div>
+    </div>
+    <div class="meta">
+      <div><strong>Radicado interno:</strong> {{reclamo_id}}</div>
+      <div><strong>Fecha de radicación:</strong> {{fecha_emision}}</div>
+      <div><strong>Reserva (PNR):</strong> {{pnr}}</div>
+    </div>
+  </div>
+
+  <p>
+    <strong>Señores:</strong> {{aerolinea_nombre}} ({{aerolinea_iata}})<br />
+    <strong>NIT / Identificación:</strong> {{aerolinea_nit}}<br />
+    <strong>Asunto:</strong> RECLAMACIÓN DIRECTA (PQR) - Requisito de Procedibilidad Art. 58 numeral 5 Ley 1480 de 2011 y Compensación RAC 3 Numeral 3.10 literal f.
+  </p>
+
+  <h1>Reclamación Directa de Protección al Consumidor Aéreo</h1>
+
+  <p>
+    <strong>{{nombre_cliente_principal}}</strong>, mayor de edad, identificado(a) con {{tipo_documento_principal}} n.º
+    <strong>{{documento_cliente_principal}}</strong>, actuando en nombre propio y/o en representación del/de los pasajero(s) relacionado(s) en la reserva
+    <strong>{{pnr}}</strong>, presento ante ustedes <strong>RECLAMACIÓN DIRECTA</strong> en los términos del <strong>Artículo 58, numeral 5 de la Ley 1480 de 2011</strong>
+    (Estatuto del Consumidor) y de los <strong>Reglamentos Aeronáuticos de Colombia (RAC 3, Numeral 3.10, literal f)</strong>, con base en los siguientes:
+  </p>
+
+  <h2>1. Datos del/de los pasajero(s)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre completo</th>
+        <th>Documento</th>
+        <th>Correo electrónico</th>
+        <th>WhatsApp / Celular</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{tabla_pasajeros_html}}
+    </tbody>
+  </table>
+
+  <h2>2. Hechos e itinerario afectado</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Vuelo</th>
+        <th>Trayecto</th>
+        <th>Fecha</th>
+        <th>Hora programada</th>
+        <th>Hora real</th>
+        <th>Valor trayecto (COP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{tabla_tramos_html}}
+    </tbody>
+  </table>
+
+  <div class="box">
+    <p style="margin: 0 0 6px;"><strong>Incidencia reportada:</strong> {{tipo_incidencia_label}}</p>
+    <p style="margin: 0 0 6px;"><strong>Relato de los hechos:</strong> {{descripcion_hechos}}</p>
+    <p style="margin: 0;"><strong>Asistencia recibida / Omitida:</strong> {{detalle_asistencia}}</p>
+  </div>
+
+  <h2>3. Fundamentos jurídicos (RAC 3 y Ley 1480 de 2011)</h2>
+  <ol>
+    <li>
+      <strong>Compensación obligatoria por demora, cancelación o sobreventa (RAC 3, Numeral 3.10, literal f):</strong>
+      Cuando la demora sea superior a cinco (5) horas e imputable al transportador, o en eventos de cancelación o sobreventa/denegación de embarque involuntaria,
+      el pasajero tiene derecho a una compensación mínima adicional equivalente al <strong>treinta por ciento (30%) del valor del trayecto</strong>,
+      pagadera en dinero efectivo o transferencia bancaria (salvo aceptación expresa de bonos o millas por el pasajero, lo cual NO ha ocurrido en el presente caso).
+    </li>
+    <li>
+      <strong>Deber de asistencia y cuidado (RAC 3, Numeral 3.10, literal f):</strong>
+      Durante la espera, la aerolínea estaba obligada a suministrar refrigerios, alimentación, hospedaje (cuando corresponda pernocta) y traslados,
+      así como información veraz y oportuna sobre el estado del vuelo.
+    </li>
+    <li>
+      <strong>Estatuto del Consumidor (Ley 1480 de 2011) y Requisito de Procedibilidad (Art. 58.5):</strong>
+      La presente comunicación constituye reclamación directa formal ante el proveedor de servicios aéreos. Conforme al <strong>Artículo 58, numeral 5, literal c) de la Ley 1480 de 2011</strong>,
+      la aerolínea cuenta con un término perentorio de <strong>quince (15) días hábiles</strong> contados a partir del día siguiente a la radicación para dar respuesta clara, completa y de fondo.
+    </li>
+    <li>
+      <strong>Normativa adicional aplicable (si corresponde):</strong> {{normativa_adicional}}
+    </li>
+  </ol>
+
+  <h2>4. Peticiones concretas</h2>
+  <div class="box">
+    <p style="margin: 0 0 6px;">
+      1. Que se reconozca y pague en dinero la compensación legal equivalente al <strong>30% del valor del trayecto</strong> (y/o compensación adicional aplicable) por valor total de:
+      <strong>{{monto_total}} {{moneda}}</strong>.<br />
+      2. Que se reembolsen los gastos de alimentación, transporte u hospedaje asumidos por el pasajero ante la omisión de asistencia por valor de:
+      <strong>{{gastos_asistencia}}</strong>.<br />
+      3. Que el pago se realice dentro de los <strong>quince (15) días hábiles</strong> siguientes a la presente radicación a la cuenta colombiana designada:
+    </p>
+    <p style="margin: 6px 0 0;">
+      <strong>Banco / Entidad:</strong> {{banco}} | <strong>Tipo de cuenta:</strong> {{tipo_cuenta}}<br />
+      <strong>Número de cuenta / Nequi:</strong> {{numero_cuenta}}<br />
+      <strong>Titular:</strong> {{titular_cuenta}} (Doc: {{documento_titular}})
+    </p>
+  </div>
+
+  <p>
+    Se advierte que, vencido el término legal de <strong>15 días hábiles</strong> sin respuesta favorable o ante negativa injustificada,
+    el consumidor quedará habilitado para interponer de inmediato la <strong>Demanda de Protección al Consumidor</strong> ante la
+    Delegatura para Asuntos Jurisdiccionales de la <strong>Superintendencia de Industria y Comercio (SIC)</strong> y la respectiva queja administrativa ante la <strong>Aeronáutica Civil de Colombia</strong>.
+  </p>
+
+  <h2>5. Notificaciones y anexos</h2>
+  <p>
+    <strong>Correo para notificaciones:</strong> {{email_cliente_principal}}<br />
+    <strong>Anexos adjuntos:</strong> {{lista_anexos}}
+  </p>
+
+  <div class="signature-block">
+    <p style="margin: 0;">
+      Atentamente,<br /><br />
+      <strong>{{nombre_cliente_principal}}</strong><br />
+      {{tipo_documento_principal}} n.º {{documento_cliente_principal}}<br />
+      <span style="font-size: 9pt; color: #475569;">Validación digital KYC: {{kyc_timestamp}} | IP: {{kyc_ip}} | ID: {{kyc_id}}</span>
+    </p>
+  </div>
+
+  <div class="footer-note">
+    Reclamación Directa generada conforme al Art. 58.5 Ley 1480 de 2011 | Expediente {{reclamo_id}} | AeroCompensa Colombia.
+  </div>
+</body>
+</html>

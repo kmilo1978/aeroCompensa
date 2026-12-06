@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demanda de Protección al Consumidor - SIC - {{pnr}}</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 24mm 22mm;
+    }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #1e293b;
+      font-size: 11pt;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .court-header {
+      text-align: left;
+      font-weight: 700;
+      color: #0f2438;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 12.5pt;
+      text-align: center;
+      color: #0f2438;
+      text-transform: uppercase;
+      margin: 16px 0;
+      border-top: 1px solid #0f2438;
+      border-bottom: 1px solid #0f2438;
+      padding: 6px 0;
+    }
+    h2 {
+      font-size: 11.5pt;
+      color: #0f2438;
+      text-transform: uppercase;
+      margin: 18px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+    }
+    th {
+      background-color: #0f2438;
+      color: #ffffff;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    .box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .signature-block {
+      margin-top: 28px;
+      font-size: 10.5pt;
+    }
+    .footer-note {
+      margin-top: 22px;
+      font-size: 8.5pt;
+      color: #64748b;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="court-header">
+    Señores<br />
+    SUPERINTENDENCIA DE INDUSTRIA Y COMERCIO (SIC)<br />
+    DELEGATURA PARA ASUNTOS JURISDICCIONALES<br />
+    E. S. D.
+  </div>
+
+  <p>
+    <strong>REFERENCIA:</strong> Demanda de Protección al Consumidor (Proceso Verbal Sumario de Mínima Cuantía &lt; 40 SMMLV)<br />
+    <strong>DEMANDANTE:</strong> {{nombre_cliente_principal}} ({{tipo_documento_principal}} n.º {{documento_cliente_principal}})<br />
+    <strong>DEMANDADO:</strong> {{aerolinea_nombre}} (NIT: {{aerolinea_nit}})<br />
+    <strong>EXPEDIENTE INTERNO:</strong> {{reclamo_id}} | <strong>PNR:</strong> {{pnr}}
+  </p>
+
+  <h1>Demanda de Protección al Consumidor</h1>
+
+  <p>
+    <strong>{{nombre_cliente_principal}}</strong>, mayor de edad, identificado(a) como aparece al pie de mi firma, actuando en nombre propio
+    en causa de <strong>mínima cuantía</strong> (inferior a 40 SMMLV, conforme al Artículo 25 del Código General del Proceso y el Artículo 58 de la Ley 1480 de 2011,
+    sin que se requiera actuar por conducto de abogado titulado), presento ante su Despacho <strong>DEMANDA DE PROTECCIÓN AL CONSUMIDOR</strong>
+    en contra de la sociedad transportadora aérea <strong>{{aerolinea_nombre}}</strong>, identificada con NIT <strong>{{aerolinea_nit}}</strong>,
+    representada legalmente por quien haga sus veces, con fundamento en los siguientes:
+  </p>
+
+  <h2>I. Hechos</h2>
+  <ol>
+    <li>
+      El día <strong>{{fecha_compra}}</strong>, adquirí con la aerolínea demandada el contrato de transporte aéreo identificado con el código de reserva (PNR)
+      <strong>{{pnr}}</strong>, por un valor total del trayecto afectado de <strong>{{valor_trayecto_cop}} COP</strong>.
+    </li>
+    <li>
+      El itinerario contratado comprendía los siguientes vuelos:
+      <table>
+        <thead>
+          <tr>
+            <th>Vuelo</th>
+            <th>Ruta</th>
+            <th>Fecha</th>
+            <th>Llegada programada</th>
+            <th>Llegada real</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{tabla_tramos_html}}
+        </tbody>
+      </table>
+    </li>
+    <li>
+      Durante la ejecución del contrato se presentó la siguiente incidencia imputable a la demandada: <strong>{{tipo_incidencia_label}}</strong>.
+      En concreto: {{descripcion_hechos}}.
+    </li>
+    <li>
+      La aerolínea incumplió su deber legal de compensación en dinero y/o asistencia al pasajero establecido en el Reglamento Aeronáutico de Colombia (RAC 3, Numeral 3.10, literal f)
+      y en el Estatuto del Consumidor (Ley 1480 de 2011).
+    </li>
+    <li>
+      <strong>Agotamiento del requisito de procedibilidad (Art. 58.5 Ley 1480 de 2011):</strong>
+      El día <strong>{{fecha_radicacion_pqr}}</strong> radiqué formalmente Reclamación Directa (PQR) ante la demandada bajo la referencia
+      <strong>{{referencia_radicacion_pqr}}</strong>. A la fecha de presentación de esta demanda (<strong>{{fecha_emision}}</strong>),
+      han transcurrido <strong>{{dias_habiles_transcurridos}} días hábiles</strong> (superando los 15 días hábiles legales)
+      con el siguiente resultado: <strong>{{resultado_pqr}}</strong>.
+    </li>
+  </ol>
+
+  <h2>II. Pretensiones</h2>
+  <ol>
+    <li>
+      <strong>Declarativa:</strong> Que se declare que <strong>{{aerolinea_nombre}}</strong> vulneró los derechos del consumidor aéreo al incumplir las condiciones del contrato de transporte
+      y omitir el pago oportuno de la compensación y asistencia ordenadas por el RAC 3 y la Ley 1480 de 2011.
+    </li>
+    <li>
+      <strong>Condena principal:</strong> Que se condene a la demandada a pagar a favor del demandante la suma de
+      <strong>{{monto_principal_cop}} COP</strong> por concepto de compensación legal (30% del valor del trayecto / perjuicios acreditados).
+    </li>
+    <li>
+      <strong>Reembolso de gastos adicionales:</strong> Que se condene al pago de <strong>{{gastos_asistencia_cop}} COP</strong> por gastos de alimentación, alojamiento o reemplazo asumidos ante la omisión de asistencia.
+    </li>
+    <li>
+      <strong>Indexación e intereses:</strong> Que las sumas anteriores sean debidamente indexadas conforme al IPC certificado por el DANE desde la fecha de la incidencia hasta el pago efectivo.
+    </li>
+  </ol>
+
+  <h2>III. Juramento Estimatorio (Artículo 206 del CGP)</h2>
+  <div class="box">
+    <p style="margin: 0;">
+      Bajo la gravedad del juramento estimo razonadamente la cuantía de las pretensiones patrimoniales en la suma total de
+      <strong>{{monto_total_cop}} COP</strong>, discriminada así:<br />
+      - Compensación legal / reembolso principal: <strong>{{monto_principal_cop}} COP</strong><br />
+      - Gastos directos acreditados con facturas: <strong>{{gastos_asistencia_cop}} COP</strong><br />
+      La presente cuantía es inferior a 40 SMMLV, tramitándose como proceso de <strong>mínima cuantía</strong> (única instancia).
+    </p>
+  </div>
+
+  <h2>IV. Fundamentos de Derecho</h2>
+  <p>
+    Ley 1480 de 2011 (Arts. 3, 56 y 58); Reglamentos Aeronáuticos de Colombia (RAC 3, Numeral 3.10 literal f);
+    Código General del Proceso (Art. 25, Art. 206, Art. 390 y ss.); y demás normas concordantes (cuando aplique: {{normativa_adicional}}).
+  </p>
+
+  <h2>V. Pruebas y Anexos</h2>
+  <ul>
+    <li>Copia del tiquete aéreo / pase de abordar y reserva PNR <strong>{{pnr}}</strong>.</li>
+    <li>Constancia de radicación de la Reclamación Directa (PQR) de fecha <strong>{{fecha_radicacion_pqr}}</strong> y prueba del transcurso de <strong>{{dias_habiles_transcurridos}} días hábiles</strong>.</li>
+    <li>Soportes de demora, cancelación, sobreventa o PIR y facturas de gastos: {{lista_anexos}}.</li>
+    <li>Copia del documento de identidad del demandante.</li>
+  </ul>
+
+  <h2>VI. Notificaciones</h2>
+  <p>
+    <strong>Demandante:</strong> Correo electrónico <strong>{{email_cliente_principal}}</strong> | Teléfono/WhatsApp: <strong>{{telefono_cliente_principal}}</strong> | Ciudad: {{ciudad_cliente}}<br />
+    <strong>Demandado:</strong> Correo judicial registrado en RUES / Cámara de Comercio de {{aerolinea_nombre}}: <strong>{{aerolinea_email}}</strong>
+  </p>
+
+  <div class="signature-block">
+    <p style="margin: 0;">
+      Del Señor Juez / Delegado,<br /><br />
+      <strong>{{nombre_cliente_principal}}</strong><br />
+      {{tipo_documento_principal}} n.º {{documento_cliente_principal}}
+    </p>
+  </div>
+
+  <div class="footer-note">
+    Borrador de Demanda SIC generado de forma determinística | Expediente {{reclamo_id}} | AeroCompensa Colombia.
+  </div>
+</body>
+</html>
